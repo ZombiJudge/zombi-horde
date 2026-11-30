@@ -196,5 +196,5 @@ test('keeps data outside the app folder on each system', () => {
     assert.equal(dataFolder({}), 'data');
     assert.equal(dataFolder({ ZOMBI_DATA_DIR: 'x' }), 'x');
     assert.match(dataFolder({ ZOMBI_APP_ROOT: '/app', APPDATA: 'C:/Users/Sam/AppData/Roaming' }, 'win32'), /Roaming.Zombi Roles$/);
-    assert.equal(dataFolder({ ZOMBI_APP_ROOT: '/app' }, 'darwin', '/Users/meg'), '/Users/meg/Library/Application Support/Zombi Roles');
+    assert.equal(dataFolder({ ZOMBI_APP_ROOT: '/app' }, 'darwin', '/Users/meg'), join('/Users/meg', 'Library', 'Application Support', 'Zombi Roles'));
 });
