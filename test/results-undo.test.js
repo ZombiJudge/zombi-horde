@@ -11,7 +11,7 @@ import { planUndo } from '../src/core/undo.js';
 import { openResultsFile } from '../src/storage/results-file.js';
 import { FakeServer, fakeSleep, makeMembers } from './helpers/fake-discord.js';
 
-const folder = mkdtempSync(join(tmpdir(), 'zombi-roles-'));
+const folder = mkdtempSync(join(tmpdir(), 'zombi-horde-'));
 after(() => rmSync(folder, { recursive: true }));
 
 const row = (overrides) => ({
@@ -126,7 +126,7 @@ test('a 1000 member batch stops, resumes, and undoes cleanly', async () => {
     assert.equal(second.status, 'finished');
     assert.equal(second.ok + second.failed, 850);
     assert.equal(second.failed, 2, 'the failing member has one add and one remove');
-    assert.deepEqual([...server.reasons], ['Zombi Roles batch 12 by Sam']);
+    assert.deepEqual([...server.reasons], ['Zombi Horde batch 12 by Sam']);
 
     const finalRows = parseResults(readFileSync(path, 'utf8'));
     const undo = planUndo(finalRows, { members: server.snapshot() });

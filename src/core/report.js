@@ -25,7 +25,7 @@ export function buildErrorReport(batch, { status, error, failures, unsaved }) {
         return null;
     }
 
-    const sections = [`Zombi Roles batch ${batch}: error report`];
+    const sections = [`Zombi Horde batch ${batch}: error report`];
 
     if (status === 'failed') {
         sections.push(`The batch ended early: ${error}\nResume it once this is fixed.`);

@@ -10,7 +10,7 @@ import { signedMessage } from '../src/update/updater.js';
 const PRIVATE_KEY = process.env.ZOMBI_RELEASE_KEY ?? join(homedir(), '.zombi-roles', 'release-key.pem');
 const DIST = resolve('dist');
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
-const FOLDER = `Zombi Roles ${version}`;
+const FOLDER = `Zombi Horde ${version}`;
 
 if (!existsSync(PRIVATE_KEY)) {
     console.log('No signing key found. Run: npm run release:key');
@@ -23,6 +23,9 @@ mkdirSync(DIST);
 const bundle = createBundle('.', version);
 const signature = sign(null, signedMessage(version, bundle), createPrivateKey(readFileSync(PRIVATE_KEY)));
 
+writeFileSync(join(DIST, `zombi-horde-${version}.bundle`), bundle);
+writeFileSync(join(DIST, `zombi-horde-${version}.sig`), signature);
+// Copies installed as Zombi Roles (1.1.0 and older) look for these names. Same bytes, same signature.
 writeFileSync(join(DIST, `zombi-roles-${version}.bundle`), bundle);
 writeFileSync(join(DIST, `zombi-roles-${version}.sig`), signature);
 
@@ -40,16 +43,16 @@ copyFileSync('package.json', join(app, 'package.json'));
 copyFileSync('launcher.mjs', join(install, 'launcher.mjs'));
 writeFileSync(join(install, 'current.txt'), version);
 
-const windowsStarter = readFileSync('starters/Zombi Roles Launcher.bat', 'utf8').replace(/\r?\n/g, '\r\n');
-writeFileSync(join(install, 'Zombi Roles Launcher.bat'), windowsStarter);
+const windowsStarter = readFileSync('starters/Zombi Horde Launcher.bat', 'utf8').replace(/\r?\n/g, '\r\n');
+writeFileSync(join(install, 'Zombi Horde Launcher.bat'), windowsStarter);
 
-const macStarter = join(install, 'Zombi Roles Launcher.command');
-copyFileSync('starters/Zombi Roles Launcher.command', macStarter);
+const macStarter = join(install, 'Zombi Horde Launcher.command');
+copyFileSync('starters/Zombi Horde Launcher.command', macStarter);
 chmodSync(macStarter, 0o755);
 
 // One zip per system, each with only its own starter.
-execFileSync('zip', ['-q', '-r', '-X', `Zombi-Roles-${version}-Windows.zip`, FOLDER, '-x', '*.command'], { cwd: DIST });
-execFileSync('zip', ['-q', '-r', '-X', `Zombi-Roles-${version}-Mac.zip`, FOLDER, '-x', '*.bat'], { cwd: DIST });
+execFileSync('zip', ['-q', '-r', '-X', `Zombi-Horde-${version}-Windows.zip`, FOLDER, '-x', '*.command'], { cwd: DIST });
+execFileSync('zip', ['-q', '-r', '-X', `Zombi-Horde-${version}-Mac.zip`, FOLDER, '-x', '*.bat'], { cwd: DIST });
 rmSync(install, { recursive: true });
 
 console.log(`Release ${version} is ready in the dist folder.`);

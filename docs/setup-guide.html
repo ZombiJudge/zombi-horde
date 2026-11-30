@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Zombi Roles Setup Guide</title>
+    <title>Zombi Horde Setup Guide</title>
     <link rel="stylesheet" href="../public/tokens.css">
     <link rel="stylesheet" href="../public/guide.css">
 </head>
 <body>
     <main class="guide">
-        <div class="guide-header"><span class="logo" aria-hidden="true"></span> Zombi Roles</div>
+        <div class="guide-header"><span class="logo" aria-hidden="true"></span> Zombi Horde</div>
         <h1>Setup guide for the bot owner</h1>
         <p>This covers creating the Discord bot, installing the app, and publishing updates. For day-to-day use, see the Help page in the panel.</p>
 
@@ -51,14 +51,14 @@
         <ol>
             <li>Download the latest Windows or Mac zip from the Releases page of the GitHub repo.</li>
             <li>Extract it to a permanent folder. Do not run it from inside the zip.</li>
-            <li>Double-click <strong>Zombi Roles Launcher</strong>.</li>
+            <li>Double-click <strong>Zombi Horde Launcher</strong>.</li>
             <li>Under Bot, click <strong>Reset Token</strong> and <strong>Copy</strong>, then paste it on the setup screen. To find the server ID, turn on Developer Mode under <strong>User Settings</strong>, then <strong>Developer</strong>, and right-click the server icon.</li>
             <li>Choose the role for <code>/rolebatch</code> when the panel asks.</li>
         </ol>
         <div class="note">
             <p><strong>Run one copy at a time.</strong> Two copies with the same token both try to answer slash commands. Resetting a token cancels the old one everywhere, so any other computer needs the new one.</p>
         </div>
-        <p>Saved data lives outside the app folder, in <code>%APPDATA%\Zombi Roles</code> on Windows and <code>~/Library/Application Support/Zombi Roles</code> on Mac. A new copy of the app on that computer reads the same token. Delete that folder to start fresh.</p>
+        <p>Saved data lives outside the app folder, in <code>%APPDATA%\Zombi Horde</code> on Windows and <code>~/Library/Application Support/Zombi Horde</code> on Mac. A new copy of the app on that computer reads the same token. Delete that folder to start fresh.</p>
 
         <h2>6. Publish an update</h2>
         <p>Updates are signed with a private key at <code>~/.zombi-roles/release-key.pem</code>, created once with <code>npm run release:key</code>. Keep a safe backup. If it is lost, installed copies can't accept new updates and need a fresh install. Never share it or put it in git.</p>
@@ -68,8 +68,8 @@
             <li>Run <code>npm run release</code>. This builds the Windows zip, the Mac zip, and the signed update files in <code>dist</code>.</li>
             <li>Publish them with the version tag, replacing the version below:</li>
         </ol>
-        <pre><code>gh release create v1.0.1 dist/* --repo ZombiJudge/zombi-roles --title "1.0.1" --notes "What changed"</code></pre>
-        <p>The notes appear in the update pop-up, so write them in plain words. Keep <code>--repo</code>: this folder also links to the archive repo, so without it <code>gh</code> stops and asks which one to use. Installed copies only look for updates in <code>ZombiJudge/zombi-roles</code>.</p>
+        <pre><code>gh release create v1.0.1 dist/* --repo ZombiJudge/zombi-horde --title "1.0.1" --notes "What changed"</code></pre>
+        <p>The notes appear in the update pop-up, so write them in plain words. Keep <code>--repo</code>, so the release always goes to the right repo. The release includes copies named <code>zombi-roles-…</code>, because copies installed before the rename to Zombi Horde look for those names. Installed copies only look for updates in <code>ZombiJudge/zombi-horde</code>.</p>
 
         <h2>Good to know</h2>
         <ul>

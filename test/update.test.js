@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { after, beforeEach, test } from 'node:test';
 import { gzipSync } from 'node:zlib';
 import { launch, RESTART_CODE } from '../launcher.mjs';
-import { dataFolder } from '../src/paths.js';
+import { dataFolder, moveOldDataFolder } from '../src/paths.js';
 import { createBundle, readBundle } from '../src/update/bundle.js';
 import { isNewer, signedMessage, Updater } from '../src/update/updater.js';
 
@@ -45,8 +45,8 @@ function release(version, bundle = makeBundle(version), signature = sign(null, s
                     tag_name: `v${version}`,
                     body: 'Notes',
                     assets: [
-                        { name: `zombi-roles-${version}.bundle`, browser_download_url: 'https://github.com/bundle' },
-                        { name: `zombi-roles-${version}.sig`, browser_download_url: 'https://github.com/sig' },
+                        { name: `zombi-horde-${version}.bundle`, browser_download_url: 'https://github.com/bundle' },
+                        { name: `zombi-horde-${version}.sig`, browser_download_url: 'https://github.com/sig' },
                     ],
                 }),
             };
@@ -195,6 +195,24 @@ test('a crash in a working version is not rolled back', async () => {
 test('keeps data outside the app folder on each system', () => {
     assert.equal(dataFolder({}), 'data');
     assert.equal(dataFolder({ ZOMBI_DATA_DIR: 'x' }), 'x');
-    assert.match(dataFolder({ ZOMBI_APP_ROOT: '/app', APPDATA: 'C:/Users/Sam/AppData/Roaming' }, 'win32'), /Roaming.Zombi Roles$/);
-    assert.equal(dataFolder({ ZOMBI_APP_ROOT: '/app' }, 'darwin', '/Users/meg'), join('/Users/meg', 'Library', 'Application Support', 'Zombi Roles'));
+    assert.match(dataFolder({ ZOMBI_APP_ROOT: '/app', APPDATA: 'C:/Users/Sam/AppData/Roaming' }, 'win32'), /Roaming.Zombi Horde$/);
+    assert.equal(dataFolder({ ZOMBI_APP_ROOT: '/app' }, 'darwin', '/Users/sam'), join('/Users/sam', 'Library', 'Application Support', 'Zombi Horde'));
+});
+
+test('moves a Zombi Roles data folder to the new name once', () => {
+    const appData = mkdtempSync(join(tmpdir(), 'zombi-horde-appdata-'));
+    const env = { ZOMBI_APP_ROOT: '/app', APPDATA: appData };
+    mkdirSync(join(appData, 'Zombi Roles'));
+    writeFileSync(join(appData, 'Zombi Roles', 'settings.json'), '{}');
+
+    assert.equal(moveOldDataFolder(env, 'win32'), true);
+    assert.ok(existsSync(join(appData, 'Zombi Horde', 'settings.json')));
+    assert.ok(!existsSync(join(appData, 'Zombi Roles')));
+
+    mkdirSync(join(appData, 'Zombi Roles'));
+    assert.equal(moveOldDataFolder(env, 'win32'), false, 'never overwrites an existing Zombi Horde folder');
+    assert.equal(moveOldDataFolder({ APPDATA: appData }, 'win32'), false, 'a development copy keeps its local data folder');
+    assert.equal(moveOldDataFolder(env, 'linux', appData), false, 'Linux is left alone');
+
+    rmSync(appData, { recursive: true });
 });

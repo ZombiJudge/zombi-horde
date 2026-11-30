@@ -18,7 +18,7 @@ export const privateNotice = (title, description) => ({
 });
 
 export const errorMessage = (description) => ({
-    embeds: [embed('Zombi Roles', description, COLOR.wound)],
+    embeds: [embed('Zombi Horde', description, COLOR.wound)],
     components: [],
 });
 

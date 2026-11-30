@@ -1,5 +1,5 @@
 @echo off
-title Zombi Roles
+title Zombi Horde
 cd /d "%~dp0"
 
 where node >nul 2>nul
@@ -13,7 +13,7 @@ powershell -NoProfile -WindowStyle Hidden -Command "Start-Process -FilePath node
 exit /b
 
 :need_node
-echo Zombi Roles needs Node.js 24 or newer, a free program from nodejs.org.
+echo Zombi Horde needs Node.js 24 or newer, a free program from nodejs.org.
 echo.
 echo Your browser will open the download page now. Choose the LTS version and
 echo install it with the normal options. Then double-click this file again.

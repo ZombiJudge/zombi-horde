@@ -154,7 +154,7 @@ test('Confirm runs the batch with the audit reason and reports in the reply', as
     await bot.handle(click(`rolebatch:confirm:${pendingId()}`));
 
     assert.equal(server.calls, 3);
-    assert.deepEqual([...server.reasons], ['Zombi Roles batch 1 by Sam (user50)']);
+    assert.deepEqual([...server.reasons], ['Zombi Horde batch 1 by Sam (user50)']);
     assert.equal(lastEdit().token, 'second');
     assert.equal(lastEdit().payload.embeds[0].title, 'Batch 1: Finished');
     assert.deepEqual(lastEdit().files, []);
@@ -166,7 +166,7 @@ test('the audit reason prefers the server nickname and always names the user', a
     await bot.handle(command({ names: members[1].username, add_roles: 'Helper' }, { member }));
     await bot.handle(click(`rolebatch:confirm:${pendingId()}`, { member }));
 
-    assert.deepEqual([...server.reasons], ['Zombi Roles batch 1 by Boss (user50)']);
+    assert.deepEqual([...server.reasons], ['Zombi Horde batch 1 by Boss (user50)']);
 });
 
 test('Cancel changes nothing, and a used preview cannot run', async () => {

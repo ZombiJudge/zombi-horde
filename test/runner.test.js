@@ -120,6 +120,6 @@ test('skips completed changes when resuming', async () => {
 });
 
 test('builds the audit log reason within Discord limits', async () => {
-    assert.equal(auditReason(12, 'Sam'), 'Zombi Roles batch 12 by Sam');
+    assert.equal(auditReason(12, 'Sam'), 'Zombi Horde batch 12 by Sam');
     assert.equal(auditReason(1, 'x'.repeat(600)).length, 512);
 });

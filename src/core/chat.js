@@ -251,7 +251,7 @@ ${render(thread.messages)}
 <body>
 <header class="top">
 <h1>${escapeHtml(title)}</h1>
-<p class="meta">${escapeHtml(serverName)}. Saved ${escapeHtml(shortTime(exportedAt))} by Zombi Roles. Attachment links point to Discord and stop working after about a day.</p>
+<p class="meta">${escapeHtml(serverName)}. Saved ${escapeHtml(shortTime(exportedAt))} by Zombi Horde. Attachment links point to Discord and stop working after about a day.</p>
 <label for="search">Search messages, names and file names</label>
 <input id="search" type="search" autocomplete="off">
 <p class="meta" id="count" role="status">${total} messages</p>

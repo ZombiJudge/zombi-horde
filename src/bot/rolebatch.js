@@ -60,7 +60,7 @@ export class RoleBatchBot {
             if (interaction.type === AUTOCOMPLETE_TYPE) {
                 await this.autocomplete(interaction);
             } else if (!this.allowed(interaction)) {
-                await this.client.respond(interaction, REPLY.MESSAGE, privateNotice('Not allowed', 'You need the role chosen in Zombi Roles settings to use this.'));
+                await this.client.respond(interaction, REPLY.MESSAGE, privateNotice('Not allowed', 'You need the role chosen in Zombi Horde settings to use this.'));
             } else if (interaction.type === COMMAND_TYPE && interaction.data.name === ROLEBATCH_COMMAND.name) {
                 await this.command(interaction);
             } else if (interaction.type === COMPONENT_TYPE) {
