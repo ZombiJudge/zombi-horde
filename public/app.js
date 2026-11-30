@@ -1,8 +1,8 @@
 import { clampPage, pageCount } from './paging.js';
 
 const DEFAULT_PAGE_SIZE = 50;
-const PER_PAGE_KEY = 'zombi-roles-per-page';
-const SKIP_ROLE_KEY = 'zombi-roles-skip-role';
+const PER_PAGE_KEY = 'zombi-horde-per-page';
+const SKIP_ROLE_KEY = 'zombi-horde-skip-role';
 const MAX_NOTICE_LINES = 8;
 const SUCCESS_NOTICE_MS = 6000;
 const CONNECTION_CHECK_MS = 3000;
@@ -35,7 +35,7 @@ async function api(path, body) {
         headers: { 'X-Zombi-Session': session, ...(body !== undefined && { 'Content-Type': 'application/json' }) },
         body: body === undefined ? undefined : JSON.stringify(body),
     }).catch(() => {
-        throw new Error('That did not work because Zombi Roles is not running. Double-click Zombi Roles Launcher.');
+        throw new Error('That did not work because Zombi Horde is not running. Double-click Zombi Horde Launcher.');
     });
 
     if (/\.(csv|html)$/.test(path) && response.ok) {
@@ -751,9 +751,9 @@ function watchConnection() {
         } catch {
             if (!lost) {
                 lost = true;
-                notify('Connection lost. Zombi Roles has stopped, so nothing can run from here or from Discord.', {
+                notify('Connection lost. Zombi Horde has stopped, so nothing can run from here or from Discord.', {
                     sticky: true,
-                    details: ['Double-click Zombi Roles Launcher to continue. This page will reconnect by itself.', ...(state.batch?.state === 'running' ? ['A batch was running. You can resume it from Past batches.'] : [])],
+                    details: ['Double-click Zombi Horde Launcher to continue. This page will reconnect by itself.', ...(state.batch?.state === 'running' ? ['A batch was running. You can resume it from Past batches.'] : [])],
                 });
             }
         }
@@ -763,7 +763,7 @@ function watchConnection() {
 async function shutDown() {
     await api('/api/shutdown', {});
     state.restarting = true;
-    notify('Zombi Roles has shut down. You can close this tab.', { kind: 'info', sticky: true });
+    notify('Zombi Horde has shut down. You can close this tab.', { kind: 'info', sticky: true });
 }
 
 async function waitForRestart() {
@@ -810,7 +810,7 @@ function openSetup() {
         ? `A token ending in ${tokenEnding} is saved. Leave this empty to keep it.`
         : 'From the Bot page in the Discord Developer Portal.';
     element('setup-server').value = serverId;
-    element('setup-title').textContent = hasToken ? 'Settings' : 'Set up Zombi Roles';
+    element('setup-title').textContent = hasToken ? 'Settings' : 'Set up Zombi Horde';
     element('setup-name').value = operatorName;
     element('setup-retention').value = retentionDays;
     renderRoleChoice();
@@ -1052,7 +1052,7 @@ function wireEvents() {
 
     element('shut-down').addEventListener('click', () => {
         clearNotices();
-        notify('Shut down Zombi Roles? The panel and /rolebatch stop until you double-click Zombi Roles Launcher again.', {
+        notify('Shut down Zombi Horde? The panel and /rolebatch stop until you double-click Zombi Horde Launcher again.', {
             kind: 'info',
             actions: [
                 { label: 'Shut down', run: () => shutDown().catch((error) => notify(error.message)) },

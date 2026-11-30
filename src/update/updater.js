@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, w
 import { dirname, join } from 'node:path';
 import { readBundle } from './bundle.js';
 
-const LATEST_RELEASE = 'https://api.github.com/repos/ZombiJudge/zombi-roles/releases/latest';
+const LATEST_RELEASE = 'https://api.github.com/repos/ZombiJudge/zombi-horde/releases/latest';
 const MAX_DOWNLOAD_BYTES = 50 * 1024 * 1024;
 
 export function isNewer(candidate, current) {
@@ -56,7 +56,7 @@ export class Updater {
         }
 
         try {
-            const response = await this.fetch(LATEST_RELEASE, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'zombi-roles' } });
+            const response = await this.fetch(LATEST_RELEASE, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'zombi-horde' } });
 
             if (!response.ok) {
                 return null;
@@ -65,8 +65,8 @@ export class Updater {
             const { tag_name: tag, body, assets } = await response.json();
             const version = tag.replace(/^v/, '');
             const asset = (name) => assets.find((item) => item.name === name)?.browser_download_url;
-            const bundleUrl = asset(`zombi-roles-${version}.bundle`);
-            const signatureUrl = asset(`zombi-roles-${version}.sig`);
+            const bundleUrl = asset(`zombi-horde-${version}.bundle`);
+            const signatureUrl = asset(`zombi-horde-${version}.sig`);
 
             if (isNewer(version, this.version) && bundleUrl && signatureUrl) {
                 this.available = { version, notes: body ?? '', bundleUrl, signatureUrl };

@@ -1,5 +1,5 @@
 {
-  "name": "zombi-roles",
+  "name": "zombi-horde",
   "version": "1.1.0",
   "description": "Self-hosted Discord bot that adds or removes roles for hundreds of members at once.",
   "private": true,

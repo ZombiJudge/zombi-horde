@@ -23,13 +23,13 @@ const rawMember = (id) => ({ user: { id, username: `u${id}` }, roles: [], joined
 test('adds and removes roles with the audit reason', async () => {
     const { client, calls } = setup(respond(204, null), respond(204, null));
 
-    await client.applyChange({ memberId: '5', action: 'add', roleId: '9' }, 'Zombi Roles batch 12 by Sam');
+    await client.applyChange({ memberId: '5', action: 'add', roleId: '9' }, 'Zombi Horde batch 12 by Sam');
     await client.applyChange({ memberId: '5', action: 'remove', roleId: '9' }, 'x');
 
     assert.equal(calls[0].method, 'PUT');
     assert.equal(calls[1].method, 'DELETE');
     assert.match(calls[0].url, /\/guilds\/1\/members\/5\/roles\/9$/);
-    assert.equal(decodeURIComponent(calls[0].headers['X-Audit-Log-Reason']), 'Zombi Roles batch 12 by Sam');
+    assert.equal(decodeURIComponent(calls[0].headers['X-Audit-Log-Reason']), 'Zombi Horde batch 12 by Sam');
     assert.equal(calls[0].headers.Authorization, 'Bot secret');
 });
 

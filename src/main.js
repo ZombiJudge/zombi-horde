@@ -5,13 +5,14 @@ import { DiscordClient } from './discord/client.js';
 import { Gateway } from './discord/gateway.js';
 import { createPanel } from './panel/server.js';
 import { loadSettings } from './panel/settings.js';
-import { dataFolder } from './paths.js';
+import { dataFolder, moveOldDataFolder } from './paths.js';
 import { Updater } from './update/updater.js';
 
 const PORT = 4646;
 const URL_OF_PANEL = `http://127.0.0.1:${PORT}`;
 const RESTART_CODE = 75;
 const CLEANUP_EVERY_MS = 24 * 60 * 60 * 1000;
+moveOldDataFolder();
 const DATA_DIR = dataFolder();
 const PUBLIC_KEY_FILE = new URL('update/release-public-key.pem', import.meta.url);
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -86,7 +87,7 @@ try {
     }
 
     // Already running, such as after a second double-click, so just show it.
-    console.log('Zombi Roles is already running.');
+    console.log('Zombi Horde is already running.');
     openBrowser();
     process.exit(0);
 }
@@ -94,7 +95,7 @@ try {
 updater.confirmStarted();
 panel.cleanUp();
 setInterval(() => panel.cleanUp(), CLEANUP_EVERY_MS);
-console.log(`Zombi Roles ${version} is running at ${URL_OF_PANEL}`);
+console.log(`Zombi Horde ${version} is running at ${URL_OF_PANEL}`);
 openBrowser();
 await updater.check();
 await startBot();

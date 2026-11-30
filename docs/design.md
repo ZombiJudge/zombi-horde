@@ -1,6 +1,6 @@
 # Design rules
 
-Zombi Roles uses the zombi.dev look. These rules come from `resources/css/zombi-tokens.css` and `zombi-theme.css` in the private `ZombiJudge/zombi-dev` repo. That repo stays read-only, and files are copied from it only when a step needs them.
+Zombi Horde uses the zombi.dev look. These rules come from `resources/css/zombi-tokens.css` and `zombi-theme.css` in the private `ZombiJudge/zombi-dev` repo. That repo stays read-only, and files are copied from it only when a step needs them.
 
 ## Themes
 

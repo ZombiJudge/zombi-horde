@@ -185,7 +185,7 @@ test('nothing changes before Confirm, and a preview only works once', async () =
     await call('/api/confirm', { previewId: preview.id });
     assert.equal((await finished()).ok, 4);
     assert.equal((await call('/api/confirm', { previewId: preview.id })).status, 400);
-    assert.deepEqual([...server.reasons], ['Zombi Roles batch 1 by Sam']);
+    assert.deepEqual([...server.reasons], ['Zombi Horde batch 1 by Sam']);
 });
 
 test('deletes old batch files but keeps recent ones and the running number', async () => {

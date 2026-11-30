@@ -18,7 +18,7 @@ const ROLES = [
     { id: '200003', name: 'Event Team', position: 3, managed: false },
     { id: '200004', name: 'Beta Tester', position: 4, managed: false },
     { id: '200005', name: 'A Very Long Role Name To Check How Wrapping Looks', position: 5, managed: false },
-    { id: '200006', name: 'Zombi Roles', position: 6, managed: true },
+    { id: '200006', name: 'Zombi Horde', position: 6, managed: true },
     { id: '200007', name: 'Moderator', position: 7, managed: false },
 ];
 

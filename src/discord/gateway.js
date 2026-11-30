@@ -51,7 +51,7 @@ export class Gateway {
 
         if (op === OP.HELLO) {
             this.beginHeartbeat(d.heartbeat_interval);
-            this.send(OP.IDENTIFY, { token: this.token, intents: 0, properties: { os: process.platform, browser: 'zombi-roles', device: 'zombi-roles' } });
+            this.send(OP.IDENTIFY, { token: this.token, intents: 0, properties: { os: process.platform, browser: 'zombi-horde', device: 'zombi-horde' } });
         } else if (op === OP.HEARTBEAT) {
             this.send(OP.HEARTBEAT, this.sequence);
         } else if (op === OP.HEARTBEAT_ACK) {

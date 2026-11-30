@@ -37,7 +37,7 @@ export async function launch(root, run = runVersion) {
         // The update never reported that it started, so return to the version that worked.
         writeFileSync(join(root, 'current.txt'), read(root, 'previous.txt'));
         rmSync(join(root, 'pending.txt'));
-        console.log('The update did not start, so Zombi Roles went back to the previous version.');
+        console.log('The update did not start, so Zombi Horde went back to the previous version.');
     }
 }
 

@@ -1,6 +1,6 @@
 # Porting to zombi.dev
 
-Zombi Roles will later become a tool inside zombi.dev, which is Laravel 13 with the React starter kit on Namecheap shared hosting. Shared hosting can't keep a bot connected, so the bot becomes an HTTP interactions endpoint, with batches run by a queue and a cron job.
+Zombi Horde may later become a tool inside zombi.dev (not decided as of November 29, 2026), which is Laravel 13 with the React starter kit on Namecheap shared hosting. Shared hosting can't keep a bot connected, so the bot becomes an HTTP interactions endpoint, with batches run by a queue and a cron job.
 
 ## What moves where
 
@@ -8,7 +8,7 @@ Zombi Roles will later become a tool inside zombi.dev, which is Laravel 13 with 
 
 | Today | In zombi.dev |
 |---|---|
-| `src/core/names.js`, `match.js`, `invite.js`, `role-input.js`, `autofill.js` | Plain PHP service classes, such as `App\Services\ZombiRoles` |
+| `src/core/names.js`, `match.js`, `invite.js`, `role-input.js`, `autofill.js` | Plain PHP service classes, such as `App\Services\ZombiHorde` |
 | `src/core/plan.js`, `roles.js`, `undo.js`, `report.js`, `results.js`, `chat.js` | PHP service classes |
 | `src/core/runner.js` | A queued Laravel job, driven by cron. See below |
 | `src/discord/client.js` | A small class using Laravel's HTTP client |

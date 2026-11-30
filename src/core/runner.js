@@ -13,7 +13,7 @@ export class RateLimitError extends Error {
 export class FatalBatchError extends Error {}
 
 export function auditReason(batchNumber, operator) {
-    return `Zombi Roles batch ${batchNumber} by ${operator}`.slice(0, MAX_REASON_LENGTH);
+    return `Zombi Horde batch ${batchNumber} by ${operator}`.slice(0, MAX_REASON_LENGTH);
 }
 
 export function changeKey({ memberId, action, roleId }) {
