@@ -6,19 +6,19 @@ A self-hosted Discord bot that adds or removes roles for hundreds of members at 
 
 You need Node.js 24 or newer. Run the tests with:
 
-```bash
+```
 npm test
 ```
 
 Start the control panel at `http://127.0.0.1:4646` with:
 
-```bash
+```
 npm start
 ```
 
 To check the design with 900 made-up members and no connection to Discord, use:
 
-```bash
+```
 npm run demo
 ```
 

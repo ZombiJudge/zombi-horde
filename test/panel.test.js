@@ -139,7 +139,10 @@ test('saves setup privately and never sends the token back', async () => {
     assert.equal(data.configured, true);
     assert.equal(data.tokenEnding, 'abcd');
     assert.ok(!text.includes('real-token'));
-    assert.equal(statSync(join(dataDir, '.env')).mode & 0o777, 0o600);
+    // Windows has no file modes: the user's own profile folder keeps the file private there.
+    if (process.platform !== 'win32') {
+        assert.equal(statSync(join(dataDir, '.env')).mode & 0o777, 0o600);
+    }
     assert.match(readFileSync(join(dataDir, '.env'), 'utf8'), /DISCORD_TOKEN=real-token-abcd/);
 });
 
